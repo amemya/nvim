@@ -3,6 +3,7 @@ local api = vim.api
 vim.o.ignorecase = true
 vim.o.smartcase = true
 vim.o.splitright = true
+vim.o.termguicolors = true
 vim.bo.expandtab = true
 vim.bo.smartindent = true
 vim.bo.tabstop = 2
@@ -60,11 +61,14 @@ vim.api.nvim_create_user_command(
     {nargs = 0}
     )
 
-
 vim.api.nvim_create_autocmd("VimEnter", {
   callback = function()
     if vim.fn.argc() == 0 then
-      vim.cmd("Fern . -drawer -toggle -width=45")
+      vim.schedule(function()
+        vim.cmd("Fern . -reveal=% -drawer -toggle -width=45")
+        vim.cmd("wincmd p")
+      end)
     end
   end,
 })
+

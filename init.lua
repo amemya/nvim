@@ -6,6 +6,7 @@ vim.o.splitright = true
 vim.bo.expandtab = true
 vim.bo.smartindent = true
 vim.bo.tabstop = 2
+vim.bo.shiftwidth = 2
 vim.bo.autoread = true
 vim.wo.number = true
 vim.wo.signcolumn = 'yes'
@@ -23,7 +24,7 @@ end
 
 -- begin settings
 if (vim.fn['dein#load_state'](dein_dir) == 1) then
-  local rc_dir = vim.fn.expand('~/.config/nvim')
+  local rc_dir = vim.fn.stdpath('config')
   local toml = rc_dir..'/dein.toml'
   vim.fn['dein#begin'](dein_dir)
   vim.fn['dein#load_toml'](toml, { lazy = 0 })
@@ -48,13 +49,22 @@ end
 -- fern settings 
 
 -- show hidden files
-vim.cmd[[let g:fern#default_hidden = 1]]
+vim.g['fern#default_hidden'] = 1
 
 -- toggle Fern by :Fe
 vim.api.nvim_create_user_command(
   'Fe',
   function()
-    vim.cmd(":Fern . -reveal=% -drawer -toggle -width=45<CR>")
+    vim.cmd("Fern . -reveal=% -drawer -toggle -width=45")
     end,
     {nargs = 0}
     )
+
+
+vim.api.nvim_create_autocmd("VimEnter", {
+  callback = function()
+    if vim.fn.argc() == 0 then
+      vim.cmd("Fern . -drawer -toggle -width=45")
+    end
+  end,
+})

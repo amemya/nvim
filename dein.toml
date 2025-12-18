@@ -1,5 +1,5 @@
 [[plugins]]
-repo = 'shougo/in.vim'
+repo = 'shougo/dein.vim'
 
 [[plugins]]
 repo = 'lambdalisue/fern.vim'
@@ -17,5 +17,15 @@ hook_add = '''
   '''
 
 [[plugins]]
-repo = 'glyph_palette.vim'
+repo = 'lambdalisue/glyph-palette.vim'
+
+hook_add = '''
+  augroup my-glyph-palette
+    autocmd! *
+    autocmd FileType fern call glyph_palette#apply()
+    autocmd FileType nerdtree,startify call glyph_palette#apply()
+  augroup END
+'''
+
+
 

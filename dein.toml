@@ -39,7 +39,7 @@ hook_source = '''
         enable = true,
       },
     }
-  EOF
+EOF
 '''
 
 [[plugins]]
@@ -53,12 +53,25 @@ hook_add = '''
   nnoremap <leader>fb <cmd>Telescope buffers<cr>
 '''
 
-[[plugins]]
-repo = 'folke/tokyonight.nvim'
-hook_add = '''
-  autocmd VimEnter * ++nested colorscheme tokyonight
-'''
+# [[plugins]]
+# repo = 'folke/tokyonight.nvim'
+# hook_add = '''
+#   autocmd VimEnter * ++nested colorscheme tokyonight
+# '''
 
+[[plugins]]
+repo = 'Mofiqul/vscode.nvim'
+hook_add = '''
+  lua <<EOF
+    vim.o.background = 'dark'
+    local c = require('vscode.colors').get_colors()
+    require('vscode').setup({
+      transparent = false,
+      italic_comments = true,
+    })
+    vim.cmd.colorscheme "vscode"
+EOF
+'''
 
 
 
